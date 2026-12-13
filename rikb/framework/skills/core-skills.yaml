@@ -1,0 +1,324 @@
+rikb_skill_registry:
+  version: "1.2"
+  owner: golden_rikb
+  purpose: "Canonical Golden RIKB slash command, skill, alias, modifier, and workflow registry."
+
+extension_registry: "skills/extensions.yaml"
+
+command_interface:
+  explicit_skill_prefix: "/"
+  codex_explicit_skill_prefix: "$"
+  native_slash_registration: false
+  canonical_namespace: "rikb-"
+  namespace_optional_when_registered: true
+  supported_forms:
+    - "/<skill>"
+    - "/<alias>"
+    - "/<modifier>-<skill>"
+    - "/<modifier>/<skill>"
+    - "/<skill>/<arguments>"
+    - "/rikb-<skill>"
+
+resolution_order:
+  - parse_raw_invocation
+  - identify_namespace_modifiers_skill_alias_and_arguments
+  - normalize_requested_name
+  - resolve_alias_to_canonical_skill
+  - resolve_modifiers_separately
+  - load_canonical_skill_definition
+  - load_backing_golden_rikb_protocols
+  - select_retrieval_tier_from_retrieval_policy
+  - load_repository_local_rikb_context_when_applicable
+  - execute_workflow
+  - validate_output
+
+modifiers:
+  - id: MODIF-001
+    name: safe
+    command: "/safe"
+    aliases:
+      - "/maximum-safety"
+    purpose: "Apply maximum-safety interpretation to a compatible RIKB skill."
+    behavior:
+      - "Increase inspection before action."
+      - "Prefer conservative scope."
+      - "Preserve existing work."
+      - "Require explicit plans for high-impact operations."
+      - "Strengthen validation and rollback guidance."
+      - "Raise verification thresholds according to risk."
+      - "Favor minimal knowledge mutation and stronger lineage preservation."
+    notes:
+      - "`/safe` does not imply normal RIKB execution is unsafe."
+      - "RIKB safety remains mandatory by default."
+
+core_skills:
+  - id: SKILL-001
+    canonical_name: rikb-skills
+    source_skill: "skills/adapters/rikb-skills/SKILL.md"
+    codex_skill: ".agents/skills/rikb-skills/SKILL.md"
+    user_command: "/skills"
+    aliases:
+      - "/rikb-skills"
+    purpose: "Discover available Golden RIKB, repository-local RIKB, and agent-exposed skills."
+    execution_mode: discovery
+    accepts_modifiers: false
+    backing_artifacts:
+      - "rikb-skill-interface.md"
+      - "skills/core-skills.yaml"
+      - "prompts/README.md"
+    expected_behavior:
+      - "Show user-facing command, canonical name, aliases, modifiers, and concise purpose."
+      - "Reflect actual available skills in the current environment where possible."
+
+  - id: SKILL-002
+    canonical_name: rikb-init
+    source_skill: "skills/adapters/rikb-init/SKILL.md"
+    codex_skill: ".agents/skills/rikb-init/SKILL.md"
+    user_command: "/init"
+    aliases:
+      - "/rikb-init"
+      - "/start"
+    purpose: "Initialize repository-local RIKB and run the first repository intelligence analysis."
+    execution_mode: bootstrap
+    accepts_modifiers: true
+    backing_artifacts:
+      - "rikb-init.md"
+      - "rikb-system-prompt.md"
+      - "rikb-bootstrap-scaffold.md"
+      - "rikb-agent-orchestration.md"
+      - "rikb-layout.md"
+      - "rikb-artifact-contracts.md"
+      - "rikb-ontology.md"
+      - "retrieval-policy.yaml"
+    expected_behavior:
+      - "Resolve target repository root."
+      - "Create or repair local RIKB scaffold."
+      - "Generate baseline inventory, entities, ontology artifacts, evidence, findings, reports, metrics, and snapshot."
+      - "Safely add rikb/ to .gitignore when needed."
+      - "Validate before completion."
+
+  - id: SKILL-003
+    canonical_name: rikb-update
+    source_skill: "skills/adapters/rikb-update/SKILL.md"
+    codex_skill: ".agents/skills/rikb-update/SKILL.md"
+    user_command: "/update"
+    aliases:
+      - "/rikb-update"
+      - "/refresh"
+      - "/rikb-refresh"
+    purpose: "Refresh an existing repository-local RIKB incrementally."
+    execution_mode: refresh
+    accepts_modifiers: true
+    backing_artifacts:
+      - "rikb-system-prompt.md"
+      - "rikb-agent-orchestration.md"
+      - "rikb-artifact-contracts.md"
+      - "rikb-layout.md"
+      - "rikb-integrity-model.md"
+      - "retrieval-policy.yaml"
+    expected_behavior:
+      - "Load manifest and index."
+      - "Inspect framework, source, and knowledge state."
+      - "Detect meaningful repository changes."
+      - "Classify drift, evolution, conflict, stale knowledge, corruption, or prior interpretation error before mutation."
+      - "Identify affected evidence, claims, derived knowledge, reports, and metrics."
+      - "Preserve stable IDs and valid prior knowledge."
+      - "Update only affected artifacts when possible."
+      - "Revalidate affected knowledge using risk-appropriate verification depth."
+      - "Reconcile conflicts and preserve meaningful lineage."
+      - "Refresh reports, metrics, snapshots, and history."
+      - "Validate cross-references, evidence, claims, lineage, and semantic convergence."
+
+  - id: SKILL-004
+    canonical_name: rikb-health
+    source_skill: "skills/adapters/rikb-health/SKILL.md"
+    codex_skill: ".agents/skills/rikb-health/SKILL.md"
+    user_command: "/health"
+    aliases:
+      - "/rikb-health"
+      - "/validate"
+      - "/rikb-validate"
+    purpose: "Run read-only RIKB health, hygiene, validation, lifecycle, and retrieval-efficiency analysis."
+    execution_mode: validation
+    accepts_modifiers: true
+    backing_artifacts:
+      - "rikb-health-workflow.md"
+      - "rikb-agent-orchestration.md"
+      - "rikb-integrity-model.md"
+      - "rikb-artifact-contracts.md"
+      - "retrieval-policy.yaml"
+      - "tools/rikb_health_check.py"
+    expected_behavior:
+      - "Validate RIKB structure, YAML/JSON syntax, index and manifest references, portable paths, and retrieval policy shape."
+      - "Use yq and yamllint when available, with graceful fallback when unavailable."
+      - "Identify stale, broken, orphaned, hidden, superseded, high-cost, or contradictory knowledge."
+      - "Separate current knowledge from historical provenance without deleting history."
+      - "Return a risk-prioritized remediation plan; repair only when requested or already authorized."
+
+  - id: SKILL-005
+    canonical_name: rikb-refactor
+    source_skill: "skills/adapters/rikb-refactor/SKILL.md"
+    codex_skill: ".agents/skills/rikb-refactor/SKILL.md"
+    user_command: "/refactor"
+    aliases:
+      - "/rikb-refactor"
+    purpose: "Run a knowledge-aware, behavior-preserving refactoring workflow."
+    execution_mode: focused
+    accepts_modifiers: true
+    backing_artifacts:
+      - "prompts/workflow_optimization/knowledge-aware-refactoring-workflow.md"
+      - "prompts/ai_assisted_development_refactoring/dry-refactor.md"
+      - "rikb-system-prompt.md"
+      - "rikb-agent-orchestration.md"
+      - "retrieval-policy.yaml"
+    expected_behavior:
+      - "Load relevant repository intelligence before proposing edits."
+      - "Respect architecture boundaries and existing conventions."
+      - "Prefer small, reviewable, behavior-preserving changes."
+      - "Plan before high-risk refactoring."
+      - "Validate behavior before completion."
+
+  - id: SKILL-006
+    canonical_name: rikb-overview
+    source_skill: "skills/adapters/rikb-overview/SKILL.md"
+    codex_skill: ".agents/skills/rikb-overview/SKILL.md"
+    user_command: "/overview"
+    aliases:
+      - "/rikb-overview"
+    purpose: "Produce a concise repository intelligence overview from Golden and local RIKB context."
+    execution_mode: focused
+    accepts_modifiers: false
+    backing_artifacts:
+      - "rikb/reports/executive-summary.md"
+      - "rikb/reports/repository-intelligence.md"
+      - "rikb/reports/engineering-dashboard.md"
+      - "rikb/manifest.yaml"
+      - "rikb/index.yaml"
+      - "rikb/retrieval-policy.yaml"
+    expected_behavior:
+      - "Use local RIKB reports and structured artifacts when present."
+      - "Summarize purpose, architecture, health, risks, strengths, and next actions."
+      - "Identify stale or missing RIKB artifacts if overview confidence is limited."
+
+  - id: SKILL-007
+    canonical_name: rikb-brainstorm
+    source_skill: "skills/adapters/rikb-brainstorm/SKILL.md"
+    codex_skill: ".agents/skills/rikb-brainstorm/SKILL.md"
+    user_command: "/brainstorm"
+    aliases:
+      - "/rikb-brainstorm"
+    purpose: "Explore repository improvement ideas using RIKB evidence, constraints, maturity, and roadmap context."
+    execution_mode: focused
+    accepts_modifiers: true
+    backing_artifacts:
+      - "prompts/workflow_optimization/repository-evolution-planning-workflow.md"
+      - "rikb/findings/opportunities.yaml"
+      - "rikb/remediation/roadmap.yaml"
+      - "rikb/metrics/maturity.yaml"
+      - "rikb/retrieval-policy.yaml"
+    expected_behavior:
+      - "Generate ideas grounded in repository evidence."
+      - "Separate speculative ideas from evidence-backed recommendations."
+      - "Prioritize maintainable, incremental improvements."
+
+  - id: SKILL-008
+    canonical_name: rikb-plan
+    source_skill: "skills/adapters/rikb-plan/SKILL.md"
+    codex_skill: ".agents/skills/rikb-plan/SKILL.md"
+    user_command: "/plan"
+    aliases:
+      - "/rikb-plan"
+    purpose: "Produce an evidence-backed implementation, remediation, or repository evolution plan."
+    execution_mode: roadmap
+    accepts_modifiers: true
+    backing_artifacts:
+      - "rikb-system-prompt.md"
+      - "rikb-agent-orchestration.md"
+      - "prompts/workflow_optimization/repository-readiness-workflow.md"
+      - "prompts/workflow_optimization/technical-debt-prioritization-workflow.md"
+      - "rikb/remediation/backlog.yaml"
+      - "rikb/remediation/next-actions.yaml"
+      - "rikb/reports/engineering-roadmap.md"
+      - "rikb/retrieval-policy.yaml"
+    expected_behavior:
+      - "Use existing findings, risks, debt, opportunities, and maturity context."
+      - "Produce phased, reviewable actions."
+      - "Include validation and success criteria."
+      - "Avoid implementation unless user explicitly requests it."
+
+  - id: SKILL-009
+    canonical_name: rikb-query
+    source_skill: "skills/adapters/rikb-query/SKILL.md"
+    codex_skill: ".agents/skills/rikb-query/SKILL.md"
+    user_command: "/query"
+    aliases:
+      - "/rikb-query"
+    purpose: "Answer a focused repository question or trace an existing flow using targeted RIKB and source evidence."
+    arguments:
+      trace-flow: "Follow one request, event, or record from its source through each verified handoff."
+    execution_mode: focused
+    accepts_modifiers: false
+    backing_artifacts:
+      - "retrieval-policy.yaml"
+      - "rikb-integrity-model.md"
+      - "rikb/index.yaml"
+    expected_behavior:
+      - "Retrieve relevant current artifacts and verify consequential claims against source."
+      - "Cite evidence and identify stale, conflicting, or missing knowledge."
+      - "Keep questions read-only unless the user requests knowledge updates."
+
+  - id: SKILL-010
+    canonical_name: rikb-compare
+    source_skill: "skills/adapters/rikb-compare/SKILL.md"
+    codex_skill: ".agents/skills/rikb-compare/SKILL.md"
+    user_command: "/compare"
+    aliases:
+      - "/rikb-compare"
+    purpose: "Compare observable behavior across named implementations or revisions against the user's parity criteria."
+    execution_mode: focused
+    accepts_modifiers: false
+    backing_artifacts:
+      - "rikb-integrity-model.md"
+      - "retrieval-policy.yaml"
+    expected_behavior:
+      - "Identify each target and the behaviors expected to match."
+      - "Cite both sides for each result. Separate observed behavior, source evidence, intentional differences and unresolved checks."
+      - "Report the comparison without changing either target."
+
+  - id: SKILL-011
+    canonical_name: rikb-impact
+    source_skill: "skills/adapters/rikb-impact/SKILL.md"
+    codex_skill: ".agents/skills/rikb-impact/SKILL.md"
+    user_command: "/impact"
+    aliases:
+      - "/rikb-impact"
+    purpose: "Trace a proposed change from its contract to affected consumers, evidence gaps and focused checks."
+    execution_mode: focused
+    accepts_modifiers: false
+    backing_artifacts:
+      - "rikb-integrity-model.md"
+      - "retrieval-policy.yaml"
+    expected_behavior:
+      - "Identify the changed contract and verify each direct and downstream dependency."
+      - "Explain the effect on each consumer, including compatibility for existing data when applicable."
+      - "Report unverified consumers and the checks needed before implementation."
+
+composition_examples:
+  - invocation: "/query/trace-flow"
+    resolves_to:
+      skill: rikb-query
+      arguments: ["trace-flow"]
+  - invocation: "/safe-refactor"
+    resolves_to:
+      modifier: safe
+      skill: rikb-refactor
+  - invocation: "/safe/refactor"
+    resolves_to:
+      modifier: safe
+      skill: rikb-refactor
+  - invocation: "/refresh"
+    resolves_to:
+      skill: rikb-update
+  - invocation: "/start"
+    resolves_to:
+      skill: rikb-init

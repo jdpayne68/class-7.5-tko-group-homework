@@ -1,0 +1,262 @@
+---
+rikb_version: '1.0'
+repository:
+  id: REPO-001
+  name: class-7.5-tko-group-homework
+  repo_root_anchor: ${runtime:repo_root}
+  branch: kirk-alton
+  commit: 83420d0915f21e726938c6cc0b14f5ddbb5a366e
+  retrieval_policy: retrieval-policy.yaml
+  path_policy: path-policy.yaml
+analysis:
+  execution_id: bootstrap-20261213T185156865368Z
+  execution_mode: bootstrap
+  analysis_date: '2026-12-13T18:51:56Z'
+  ontology_version: '1.0'
+  agent: Codex
+  scope: Representative static analysis of committed sources and installed framework inventory
+statistics:
+  entities: 6
+  findings: 0
+  risks: 0
+  remediations: 0
+  evidence_items: 6
+generated_artifacts:
+  - path: README.md
+    type: README
+  - path: entities/components.yaml
+    type: entities
+  - path: entities/repository.yaml
+    type: entities
+  - path: evidence/assumptions.yaml
+    type: evidence
+  - path: evidence/claims.yaml
+    type: evidence
+  - path: evidence/conflicts.yaml
+    type: evidence
+  - path: evidence/lineage.yaml
+    type: evidence
+  - path: evidence/observations.yaml
+    type: evidence
+  - path: evidence/sources.yaml
+    type: evidence
+  - path: evidence/unknowns.yaml
+    type: evidence
+  - path: evidence/verifications.yaml
+    type: evidence
+  - path: findings/evidence.yaml
+    type: findings
+  - path: findings/findings.yaml
+    type: findings
+  - path: findings/risks.yaml
+    type: findings
+  - path: findings/strengths.yaml
+    type: findings
+  - path: framework/README.md
+    type: framework
+  - path: framework/installation.json
+    type: framework
+  - path: framework/path-policy.yaml
+    type: framework
+  - path: framework/prompts/README.md
+    type: framework
+  - path: framework/prompts/ai_assisted_development_refactoring/README.md
+    type: framework
+  - path: framework/prompts/ai_assisted_development_refactoring/add-or-edit-feature-safely.md
+    type: framework
+  - path: framework/prompts/ai_assisted_development_refactoring/behavior-preserving-modernization.md
+    type: framework
+  - path: framework/prompts/ai_assisted_development_refactoring/dry-refactor.md
+    type: framework
+  - path: framework/prompts/ai_assisted_development_refactoring/finish-repository-safely.md
+    type: framework
+  - path: framework/prompts/ai_assisted_development_refactoring/language-migration-refactor.md
+    type: framework
+  - path: framework/prompts/ai_assisted_development_refactoring/repository-evolution.md
+    type: framework
+  - path: framework/prompts/ai_assisted_development_refactoring/terraform-module-refactor.md
+    type: framework
+  - path: framework/prompts/repository_auditing/code-quality-audit.md
+    type: framework
+  - path: framework/prompts/repository_auditing/documentation-gap-analysis.md
+    type: framework
+  - path: framework/prompts/repository_auditing/repository-health-dashboard.md
+    type: framework
+  - path: framework/prompts/repository_auditing/repository-maturity-scorecard.md
+    type: framework
+  - path: framework/prompts/repository_auditing/repository-structure-review.md
+    type: framework
+  - path: framework/prompts/repository_auditing/technical-debt-assessment.md
+    type: framework
+  - path: framework/prompts/rikb-quick-start.md
+    type: framework
+  - path: framework/prompts/workflow_optimization/README.md
+    type: framework
+  - path: framework/prompts/workflow_optimization/knowledge-aware-refactoring-workflow.md
+    type: framework
+  - path: framework/prompts/workflow_optimization/language-migration-workflow.md
+    type: framework
+  - path: framework/prompts/workflow_optimization/repository-evolution-planning-workflow.md
+    type: framework
+  - path: framework/prompts/workflow_optimization/repository-maturity-assessment-workflow.md
+    type: framework
+  - path: framework/prompts/workflow_optimization/repository-readiness-workflow.md
+    type: framework
+  - path: framework/prompts/workflow_optimization/technical-debt-prioritization-workflow.md
+    type: framework
+  - path: framework/prompts/workflow_optimization/terraform-module-modernization-workflow.md
+    type: framework
+  - path: framework/prompts/workflow_optimization/workflow-opportunity-assessment.md
+    type: framework
+  - path: framework/repo-analysis-framework.md
+    type: framework
+  - path: framework/repository-systems-analysis-system-prompt.md
+    type: framework
+  - path: framework/retrieval-policy.yaml
+    type: framework
+  - path: framework/rikb-agent-orchestration.md
+    type: framework
+  - path: framework/rikb-artifact-contracts.md
+    type: framework
+  - path: framework/rikb-bootstrap-scaffold.md
+    type: framework
+  - path: framework/rikb-codex-skills.md
+    type: framework
+  - path: framework/rikb-health-workflow.md
+    type: framework
+  - path: framework/rikb-init.md
+    type: framework
+  - path: framework/rikb-integrity-model.md
+    type: framework
+  - path: framework/rikb-layout.md
+    type: framework
+  - path: framework/rikb-ontology.md
+    type: framework
+  - path: framework/rikb-skill-interface.md
+    type: framework
+  - path: framework/rikb-system-prompt.md
+    type: framework
+  - path: framework/schemas/path-reference.schema.yaml
+    type: framework
+  - path: framework/schemas/retrieval-policy.schema.yaml
+    type: framework
+  - path: framework/skills/README.md
+    type: framework
+  - path: framework/skills/adapters/rikb-brainstorm/README.md
+    type: framework
+  - path: framework/skills/adapters/rikb-brainstorm/SKILL.md
+    type: framework
+  - path: framework/skills/adapters/rikb-compare/README.md
+    type: framework
+  - path: framework/skills/adapters/rikb-compare/SKILL.md
+    type: framework
+  - path: framework/skills/adapters/rikb-health/README.md
+    type: framework
+  - path: framework/skills/adapters/rikb-health/SKILL.md
+    type: framework
+  - path: framework/skills/adapters/rikb-impact/README.md
+    type: framework
+  - path: framework/skills/adapters/rikb-impact/SKILL.md
+    type: framework
+  - path: framework/skills/adapters/rikb-init/README.md
+    type: framework
+  - path: framework/skills/adapters/rikb-init/SKILL.md
+    type: framework
+  - path: framework/skills/adapters/rikb-overview/README.md
+    type: framework
+  - path: framework/skills/adapters/rikb-overview/SKILL.md
+    type: framework
+  - path: framework/skills/adapters/rikb-plan/README.md
+    type: framework
+  - path: framework/skills/adapters/rikb-plan/SKILL.md
+    type: framework
+  - path: framework/skills/adapters/rikb-query/README.md
+    type: framework
+  - path: framework/skills/adapters/rikb-query/SKILL.md
+    type: framework
+  - path: framework/skills/adapters/rikb-refactor/README.md
+    type: framework
+  - path: framework/skills/adapters/rikb-refactor/SKILL.md
+    type: framework
+  - path: framework/skills/adapters/rikb-skills/README.md
+    type: framework
+  - path: framework/skills/adapters/rikb-skills/SKILL.md
+    type: framework
+  - path: framework/skills/adapters/rikb-update/README.md
+    type: framework
+  - path: framework/skills/adapters/rikb-update/SKILL.md
+    type: framework
+  - path: framework/skills/core-skills.yaml
+    type: framework
+  - path: framework/skills/extensions.yaml
+    type: framework
+  - path: framework/skills/extensions/repository-make-runbook/README.md
+    type: framework
+  - path: framework/skills/extensions/repository-make-runbook/SKILL.md
+    type: framework
+  - path: framework/skills/extensions/repository-make-runbook/references/rikb-workflow.md
+    type: framework
+  - path: framework/skills/extensions/terraform-style-discovery/README.md
+    type: framework
+  - path: framework/skills/extensions/terraform-style-discovery/SKILL.md
+    type: framework
+  - path: framework/skills/extensions/terraform-style-discovery/references/rikb-workflow.md
+    type: framework
+  - path: framework/tools/rikb_health_check.py
+    type: framework
+  - path: framework/tools/rikb_install_codex_skills.py
+    type: framework
+  - path: framework/tools/rikb_validate_paths.py
+    type: framework
+  - path: framework/tools/rikb_validate_retrieval_policy.py
+    type: framework
+  - path: graphs/relationships.yaml
+    type: graphs
+  - path: index.yaml
+    type: index
+  - path: inventory/directories.yaml
+    type: inventory
+  - path: inventory/files.yaml
+    type: inventory
+  - path: manifest.yaml
+    type: manifest
+  - path: metrics/health.yaml
+    type: metrics
+  - path: metrics/history.yaml
+    type: metrics
+  - path: ontology/architecture.yaml
+    type: ontology
+  - path: path-policy.yaml
+    type: path-policy
+  - path: remediation/backlog.yaml
+    type: remediation
+  - path: remediation/next-actions.yaml
+    type: remediation
+  - path: reports/engineering-dashboard.md
+    type: reports
+  - path: reports/executive-summary.md
+    type: reports
+  - path: reports/repository-intelligence.md
+    type: reports
+  - path: retrieval-policy.yaml
+    type: retrieval-policy
+  - path: schemas/path-reference.schema.yaml
+    type: framework
+  - path: schemas/retrieval-policy.schema.yaml
+    type: framework
+  - path: snapshots/2026_12_13/bootstrap-20261213T185156865368Z/checkpoint.yaml
+    type: snapshot
+  - path: tools/rikb_health_check.py
+    type: framework
+  - path: tools/rikb_validate_paths.py
+    type: framework
+  - path: tools/rikb_validate_retrieval_policy.py
+    type: framework
+  - path: validation.yaml
+    type: validation
+analysis_history:
+  - execution_id: bootstrap-20261213T185156865368Z
+    date: '2026-12-13T18:51:56Z'
+    commit: 83420d0915f21e726938c6cc0b14f5ddbb5a366e
+    summary: Initial source and framework baseline
+last_updated: '2026-12-13T18:51:56Z'

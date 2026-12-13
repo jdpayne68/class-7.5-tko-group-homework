@@ -1,0 +1,86 @@
+---
+source_files:
+  - id: FILE-001
+    repo_relative_path: README.md
+    role: Project README
+    size_bytes: 190
+    git_blob: 913ecc50c844058ad391f4a863e2393dad451d19
+    evidence:
+      - EVID-002
+  - id: FILE-002
+    repo_relative_path: week-8/terraform/outputs.tf
+    role: Terraform output declarations
+    size_bytes: 1583
+    git_blob: 4aff512a08229eb7ed64bf948069f27f56ecf080
+    evidence:
+      - EVID-003
+  - id: FILE-003
+    repo_relative_path: week-5/terraform/variables.tf
+    role: Terraform input declarations
+    size_bytes: 634
+    git_blob: 8f8491c6feaf5ed8a708b7c1990806d6d515f633
+    evidence:
+      - EVID-004
+  - id: FILE-004
+    repo_relative_path: week-7/README.md
+    role: Subproject README
+    size_bytes: 11440
+    git_blob: b439004a30e09069fe9e933668d11adec72783b2
+    evidence:
+      - EVID-005
+  - id: FILE-005
+    repo_relative_path: week-8/README.md
+    role: Subproject README
+    size_bytes: 7891
+    git_blob: de0bbd58c6d4d4f1ef12764f6dec003ba5f62486
+    evidence:
+      - EVID-006
+host_integration:
+  - repo_relative_path: .agents/rikb.md
+    sha256: 07a6c421c722500bf972ea4e75683fa34af0cfa2113d7c807a49755890569dac
+  - repo_relative_path: .agents/skills/rikb-brainstorm/README.md
+    sha256: 546c13df2e33f60711d0d95cd4c6fb1071a99c1b4a69b6e56d26babd023ac12f
+  - repo_relative_path: .agents/skills/rikb-brainstorm/SKILL.md
+    sha256: 9524e289b1d87308235c7eb0ab00127d634fefe6a8f2c210b05d12c15c1a3cae
+  - repo_relative_path: .agents/skills/rikb-compare/README.md
+    sha256: 913c3db16d1a96d72890bb0010a472d56b3bdaa32667dfb9458431b03c61ed67
+  - repo_relative_path: .agents/skills/rikb-compare/SKILL.md
+    sha256: 36e7a2b8038ba441c1ece27f76ce5266b35cfb9ae83fbb6df52b68d73a5a79f9
+  - repo_relative_path: .agents/skills/rikb-health/README.md
+    sha256: 40087881a6744ebb6b6dbf6137412cac1392146aeaf323a59b95cc5301091832
+  - repo_relative_path: .agents/skills/rikb-health/SKILL.md
+    sha256: e03d85c9ef721a691126b6024060b478f1e566451943490a12bbdbe515fdf74c
+  - repo_relative_path: .agents/skills/rikb-impact/README.md
+    sha256: 536dca11728cd4843b391b20782be90a254b7fd0de6929693bbd780fbf0d57ce
+  - repo_relative_path: .agents/skills/rikb-impact/SKILL.md
+    sha256: 1cd39e7392c6a177c3fd20c69d956dc274a3d605343d3ceeee5854f1853a7f91
+  - repo_relative_path: .agents/skills/rikb-init/README.md
+    sha256: 8bcbbb5cb8038baedb295349fb51b3356ffd917c9963436398a3000e1e3c18db
+  - repo_relative_path: .agents/skills/rikb-init/SKILL.md
+    sha256: bb714202931770564e069e92d31563e77d952dc0239ddc4f2ce67f2caebbb369
+  - repo_relative_path: .agents/skills/rikb-overview/README.md
+    sha256: 5074e2473e74e05e506f5d1b4e656f0b3d4b69b1c519803c36aac74870237f9f
+  - repo_relative_path: .agents/skills/rikb-overview/SKILL.md
+    sha256: 122abac84662b727ce5e8df09d546530f87272113a3800b18435ef2127e80d41
+  - repo_relative_path: .agents/skills/rikb-plan/README.md
+    sha256: 770d7a894351f0d7c41aad563e5781c9334e6f6afd8fe0a14fd0deb44e59e719
+  - repo_relative_path: .agents/skills/rikb-plan/SKILL.md
+    sha256: e53713203497884248bd7a7612551e2caa5fa082fcdd530b11b99f454e2c8acd
+  - repo_relative_path: .agents/skills/rikb-query/README.md
+    sha256: 88566b5c2bcf38f4d9fb963ec26b44cb75e797215f57b1908ae132ad369d0768
+  - repo_relative_path: .agents/skills/rikb-query/SKILL.md
+    sha256: 5c0f751b7a55b5ff73a7dbbaa1536451b9532d3dd3b68dc4e9388c82a221382f
+  - repo_relative_path: .agents/skills/rikb-refactor/README.md
+    sha256: 6f6b064969d0809dc28603cf397110c21b6c9ccc0e9ac066e7626558ea54e51c
+  - repo_relative_path: .agents/skills/rikb-refactor/SKILL.md
+    sha256: adf72234a8587efa287884df706038929126ee2ec1635100a6822510ba9fbe36
+  - repo_relative_path: .agents/skills/rikb-skills/README.md
+    sha256: 5ce1718922cfd2afc3d642fad33b958941f0be6417b457a9187e94c914e96bb0
+  - repo_relative_path: .agents/skills/rikb-skills/SKILL.md
+    sha256: e9b363340349c226b4d2960f856967dfeecfa2e3b8da6926b4e59ab999e29518
+  - repo_relative_path: .agents/skills/rikb-update/README.md
+    sha256: 320c17ce33b3624d17014d242c2194d2b011f4294f9748c7a8b08de0560f8a3c
+  - repo_relative_path: .agents/skills/rikb-update/SKILL.md
+    sha256: 2745aa1e4b2acc05031be1cd7a346b1fa6264794ffe3c7d418e97cd94f487633
+  - repo_relative_path: AGENTS.md
+    sha256: 07a6c421c722500bf972ea4e75683fa34af0cfa2113d7c807a49755890569dac

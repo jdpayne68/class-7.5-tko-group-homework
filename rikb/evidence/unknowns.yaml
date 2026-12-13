@@ -1,0 +1,6 @@
+---
+unknowns:
+  - Source evidence is tied to the recorded Git revision. Runtime behavior, deployments,
+    authorization and test outcomes require separate verification.
+  - The inventory samples conventional engineering files. It excludes dependency caches,
+    private records, credentials, state, binaries, submodule contents and uncommitted files.

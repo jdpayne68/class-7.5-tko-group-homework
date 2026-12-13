@@ -1,0 +1,4 @@
+---
+assumptions:
+  - statement: Conventional filenames identify file roles. Actual runtime use needs verification.
+    scope: file classification

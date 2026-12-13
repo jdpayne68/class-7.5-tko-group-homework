@@ -1,0 +1,240 @@
+schema: rikb-retrieval-policy.v1
+status: canonical-template
+purpose: Make task-proportional RIKB retrieval the default for repository-local knowledge bases.
+
+default_tier: tier_1_targeted
+
+cost_model:
+  targeted_retrieval_overhead: "5-15%"
+  careful_repository_orientation_overhead: "15-30%"
+  blind_or_repeated_broad_loading_overhead: "50-200%"
+  expected_complex_work_net_benefit: "20-50% less total effort"
+
+canonical_entry_points:
+  index:
+    path: index.yaml
+    loading: default
+    purpose: Select relevant RIKB artifacts from metadata before reading artifact bodies.
+  path_policy:
+    path: path-policy.yaml
+    loading: conditional
+    load_when:
+      - path resolution is needed
+      - portability rules affect the task
+      - generated artifacts or source-of-truth paths are involved
+      - stale, moved, external, or ambiguous paths appear
+  manifest:
+    path: manifest.yaml
+    loading: conditional
+    load_when:
+      - repository identity, freshness, execution history, or current analysis state matters
+
+task_classification:
+  trivial_localized_edit:
+    tier: tier_0_minimal_or_skip
+    examples:
+      - one-file cosmetic change
+      - typo fix in a known file
+      - isolated formatting edit
+  targeted_implementation_task:
+    tier: tier_1_targeted
+    examples:
+      - focused feature or bug fix
+      - documentation update for a known subsystem
+      - generated-artifact policy check for a known path
+  repository_orientation_task:
+    tier: tier_1_targeted
+    examples:
+      - new agent handoff
+      - understand current repository state
+      - find authoritative workflow files
+  cross_cutting_change:
+    tier: tier_2_expanded
+    examples:
+      - refactor across multiple subsystems
+      - update a shared contract
+      - reconcile contradictory findings
+  audit_or_consistency_check:
+    tier: tier_3_full_scan
+    examples:
+      - repository-wide audit
+      - broad validation
+      - schema or ontology consistency review
+  rikb_health_or_hygiene_check:
+    tier: tier_3_full_scan
+    examples:
+      - RIKB health audit
+      - RIKB hygiene review
+      - RIKB snapshot lifecycle analysis
+      - RIKB retrieval-cost review
+      - RIKB ontology drift check
+  rikb_refresh_or_rebuild:
+    tier: tier_3_full_scan
+    examples:
+      - RIKB generation
+      - RIKB migration
+      - RIKB rebuild
+      - explicit full refresh
+  explicit_full_analysis_request:
+    tier: tier_3_full_scan
+    examples:
+      - user asks for comprehensive analysis
+      - user asks to scan every RIKB artifact
+
+tiers:
+  - id: tier_0_minimal_or_skip
+    name: Minimal Or Skip
+    use_when:
+      - task is trivial and localized
+      - relevant source file is already known
+      - repository-wide context would not materially affect the change
+    expected_behavior:
+      - read no RIKB files or only the smallest applicable index or policy entry
+      - inspect the relevant source file directly
+      - escalate if ambiguity or unexpected dependencies appear
+    must_not:
+      - load full reports
+      - scan all snapshots
+      - treat RIKB lookup as mandatory when the task is obvious
+
+  - id: tier_1_targeted
+    name: Targeted Retrieval
+    default: true
+    use_when:
+      - task is ordinary implementation, documentation, orientation, or troubleshooting work
+      - scope appears focused enough for indexed lookup
+    expected_behavior:
+      - start with index.yaml
+      - load path-policy.yaml only when path resolution, portability, source-of-truth selection, or generated artifacts are relevant
+      - select approximately 1-3 relevant indexed artifacts
+      - For Terraform style tasks, follow the extension registry linked from skills/core-skills.yaml. Routine work selects only applicable approved guidance.
+      - For operator runbooks, follow the runbook extension to locate the owning guide and the current executable entry point.
+      - prefer metadata-based selection over directory traversal
+      - inspect authoritative source files before expanding RIKB context
+    must_not:
+      - read all snapshots, reports, relationships, or historical records by default
+      - repeat loading the same artifact during one task unless it changed
+
+  - id: tier_2_expanded
+    name: Expanded Retrieval
+    use_when:
+      - task is cross-cutting, ambiguous, or multi-subsystem
+      - tier_1_targeted context is insufficient
+      - indexed relationships show direct dependencies
+    expected_behavior:
+      - begin with tier_1_targeted
+      - expand only into directly connected artifacts
+      - use relationships, tags, scopes, relevant_paths, dependencies, and freshness metadata to guide expansion
+      - record or explain why broader retrieval is needed when the local RIKB convention supports it
+    must_not:
+      - promote to full scan solely because more context might be nice
+
+  - id: tier_3_full_scan
+    name: Full Scan
+    use_when:
+      - RIKB generation, refresh, migration, or rebuild is requested
+      - repository-wide audit or consistency validation is requested
+      - schema, ontology, or artifact contract changes are being made
+      - targeted retrieval has demonstrably failed
+      - user explicitly requests comprehensive analysis
+    expected_behavior:
+      - state or record the qualifying reason for full scan
+      - scan repository-local RIKB artifacts needed for the qualifying task
+      - preserve source verification and portability rules
+    must_not:
+      - be the default for ordinary tasks
+
+selection_defaults:
+  initial_artifact_target: 3
+  prefer_metadata:
+    - artifact_type
+    - scope
+    - subsystem
+    - tags
+    - relevant_paths
+    - owns_entities
+    - relationships
+    - depends_on
+    - freshness
+    - retrieval_priority
+    - estimated_retrieval_cost
+  optional_index_retrieval_metadata:
+    scope:
+      default: repository
+      description: Logical scope such as repository, subsystem, path, topic, cross_cutting, historical, or generated.
+    subsystem:
+      default: null
+      description: Repository-local subsystem or domain label when known.
+    tags:
+      default: []
+      description: Concepts useful for selecting artifacts without reading their full content.
+    relevant_paths:
+      default: []
+      description: Repo-relative paths or anchored paths that make the artifact relevant.
+    retrieval_priority:
+      default: normal
+      allowed:
+        - high
+        - normal
+        - low
+    estimated_retrieval_cost:
+      default: low
+      allowed:
+        - low
+        - medium
+        - high
+    freshness:
+      default: unknown
+      allowed:
+        - current
+        - unknown
+        - stale
+        - historical
+        - superseded
+        - broken
+    default_retrieval:
+      default: true
+      description: Whether this artifact should participate in ordinary targeted retrieval. Set false for high-cost historical, stale, superseded, or archival records.
+
+escalation_signals:
+  - selected artifacts are stale, missing, contradictory, high-cost, excluded from default retrieval, or unverifiable
+  - source files disagree with indexed knowledge
+  - task touches multiple indexed scopes or shared contracts
+  - generated artifacts, external anchors, or source-of-truth paths are ambiguous
+  - evidence relationships point to missing or moved source files
+  - user request changes from localized to broad analysis
+
+stop_rules:
+  - stop retrieval when selected RIKB artifacts identify the relevant source files and constraints
+  - stop retrieval when authoritative source files answer the task better than additional RIKB artifacts
+  - stop retrieval after directly connected artifacts no longer add task-relevant evidence
+  - do not reload an unchanged artifact already read during the same task
+  - do not read reports when structured artifacts already provide the required machine context
+
+stale_or_conflicting_knowledge:
+  behavior:
+    - verify against authoritative source files
+    - mark knowledge stale, conflicting, superseded, invalidated, unknown, or unverifiable when updating RIKB
+    - escalate one tier only if the contradiction affects the task
+    - prefer source inspection over broad RIKB loading when the source can settle the question
+
+full_scan_requirements:
+  requires_qualifying_task: true
+  requires_justification: true
+  qualifying_task_types:
+    - audit_or_consistency_check
+    - rikb_health_or_hygiene_check
+    - rikb_refresh_or_rebuild
+    - explicit_full_analysis_request
+    - schema_or_ontology_change
+    - targeted_retrieval_failed
+
+progressive_disclosure_flow:
+  - classify task
+  - query metadata first when yq or equivalent tooling is available
+  - load minimum entry context
+  - select relevant indexed knowledge
+  - inspect source files
+  - expand RIKB context only if needed
+  - reserve full scans for justified cases
+

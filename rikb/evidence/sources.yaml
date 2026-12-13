@@ -1,0 +1,42 @@
+---
+sources:
+  - id: SRC-001
+    type: git_metadata
+    version_or_commit: 83420d0915f21e726938c6cc0b14f5ddbb5a366e
+    related_evidence:
+      - EVID-001
+  - id: SRC-002
+    type: documentation
+    version_or_commit: 83420d0915f21e726938c6cc0b14f5ddbb5a366e
+    related_evidence:
+      - EVID-002
+    repo_relative_path: README.md
+    git_blob: 913ecc50c844058ad391f4a863e2393dad451d19
+  - id: SRC-003
+    type: infrastructure
+    version_or_commit: 83420d0915f21e726938c6cc0b14f5ddbb5a366e
+    related_evidence:
+      - EVID-003
+    repo_relative_path: week-8/terraform/outputs.tf
+    git_blob: 4aff512a08229eb7ed64bf948069f27f56ecf080
+  - id: SRC-004
+    type: infrastructure
+    version_or_commit: 83420d0915f21e726938c6cc0b14f5ddbb5a366e
+    related_evidence:
+      - EVID-004
+    repo_relative_path: week-5/terraform/variables.tf
+    git_blob: 8f8491c6feaf5ed8a708b7c1990806d6d515f633
+  - id: SRC-005
+    type: subproject_docs
+    version_or_commit: 83420d0915f21e726938c6cc0b14f5ddbb5a366e
+    related_evidence:
+      - EVID-005
+    repo_relative_path: week-7/README.md
+    git_blob: b439004a30e09069fe9e933668d11adec72783b2
+  - id: SRC-006
+    type: subproject_docs
+    version_or_commit: 83420d0915f21e726938c6cc0b14f5ddbb5a366e
+    related_evidence:
+      - EVID-006
+    repo_relative_path: week-8/README.md
+    git_blob: de0bbd58c6d4d4f1ef12764f6dec003ba5f62486

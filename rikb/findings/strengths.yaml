@@ -1,0 +1,6 @@
+---
+strengths:
+  - id: STR-001
+    observation: A tracked README provides a navigation entry point.
+    evidence:
+      - EVID-002

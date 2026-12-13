@@ -1,0 +1,22 @@
+---
+schema: rikb-validation.v1
+status: current
+execution_id: bootstrap-20261213T185156865368Z
+latest_checks:
+  - tool: tools/rikb_health_check.py
+    exit_code: 0
+    warnings:
+      - yamllint reported issues
+  - tool: tools/rikb_validate_paths.py
+    exit_code: 0
+    warnings: []
+  - tool: tools/rikb_validate_retrieval_policy.py
+    exit_code: 0
+    warnings: []
+  - check: Referenced source IDs and installed SHA-256 fingerprints
+    result: passed
+    managed_file_count: 106
+    defined_ids: 36
+unresolved_references: []
+scope: Static project knowledge and installed framework. Application and cloud workloads
+  were not run.

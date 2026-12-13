@@ -1,0 +1,86 @@
+---
+claims:
+  - id: CLAIM-001
+    statement: Project README is tracked at README.md.
+    claim_type: documentation
+    state: observed
+    source_ids:
+      - SRC-002
+    evidence_ids:
+      - EVID-002
+    verification_ids:
+      - VERIF-001
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T18:51:56Z'
+      valid_for_source_commit: 83420d0915f21e726938c6cc0b14f5ddbb5a366e
+  - id: CLAIM-002
+    statement: Terraform output declarations is tracked at week-8/terraform/outputs.tf.
+    claim_type: architecture
+    state: observed
+    source_ids:
+      - SRC-003
+    evidence_ids:
+      - EVID-003
+    verification_ids:
+      - VERIF-002
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T18:51:56Z'
+      valid_for_source_commit: 83420d0915f21e726938c6cc0b14f5ddbb5a366e
+  - id: CLAIM-003
+    statement: Terraform input declarations is tracked at week-5/terraform/variables.tf.
+    claim_type: architecture
+    state: observed
+    source_ids:
+      - SRC-004
+    evidence_ids:
+      - EVID-004
+    verification_ids:
+      - VERIF-003
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T18:51:56Z'
+      valid_for_source_commit: 83420d0915f21e726938c6cc0b14f5ddbb5a366e
+  - id: CLAIM-004
+    statement: Subproject README is tracked at week-7/README.md.
+    claim_type: documentation
+    state: observed
+    source_ids:
+      - SRC-005
+    evidence_ids:
+      - EVID-005
+    verification_ids:
+      - VERIF-004
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T18:51:56Z'
+      valid_for_source_commit: 83420d0915f21e726938c6cc0b14f5ddbb5a366e
+  - id: CLAIM-005
+    statement: Subproject README is tracked at week-8/README.md.
+    claim_type: documentation
+    state: observed
+    source_ids:
+      - SRC-006
+    evidence_ids:
+      - EVID-006
+    verification_ids:
+      - VERIF-005
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T18:51:56Z'
+      valid_for_source_commit: 83420d0915f21e726938c6cc0b14f5ddbb5a366e
+  - id: CLAIM-006
+    statement: The source revision contains 204 regular tracked files.
+    claim_type: documentation
+    state: observed
+    source_ids:
+      - SRC-001
+    evidence_ids:
+      - EVID-001
+    verification_ids:
+      - VERIF-006
+    confidence: High
+    temporal:
+      observed_at: '2026-12-13T18:51:56Z'
+      valid_for_source_commit: 83420d0915f21e726938c6cc0b14f5ddbb5a366e

@@ -1,0 +1,77 @@
+schema: rikb-retrieval-policy.schema.v1
+status: canonical-template
+purpose: Describe the machine-readable contract for Golden RIKB retrieval-policy.yaml.
+
+required_top_level_fields:
+  - schema
+  - status
+  - purpose
+  - default_tier
+  - canonical_entry_points
+  - task_classification
+  - tiers
+  - selection_defaults
+  - escalation_signals
+  - stop_rules
+  - full_scan_requirements
+
+required_tiers:
+  - tier_0_minimal_or_skip
+  - tier_1_targeted
+  - tier_2_expanded
+  - tier_3_full_scan
+
+default_tier: tier_1_targeted
+
+index_retrieval_metadata:
+  required: false
+  backward_compatible: true
+  fields:
+    scope:
+      type: string
+      default: repository
+    subsystem:
+      type:
+        - string
+        - null
+      default: null
+    tags:
+      type: list
+      default: []
+    relevant_paths:
+      type: list
+      default: []
+    retrieval_priority:
+      type: string
+      allowed:
+        - high
+        - normal
+        - low
+      default: normal
+    estimated_retrieval_cost:
+      type: string
+      allowed:
+        - low
+        - medium
+        - high
+      default: low
+    freshness:
+      type: string
+      allowed:
+        - current
+        - unknown
+        - stale
+        - historical
+        - superseded
+        - broken
+      default: unknown
+    default_retrieval:
+      type: boolean
+      default: true
+
+compatibility:
+  older_indexes_without_retrieval_metadata: readable
+  missing_artifact_types: allowed
+  missing_path_policy: allowed_when_path_resolution_is_irrelevant
+  full_scan_default: forbidden
+

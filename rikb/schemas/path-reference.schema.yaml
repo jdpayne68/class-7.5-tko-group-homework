@@ -1,0 +1,35 @@
+schema: rikb-path-reference.schema.v1
+status: canonical-template
+purpose: Define portable path-reference fields for repository-local RIKB artifacts.
+
+fields:
+  repo_root_anchor:
+    type: string
+    required_value: "${runtime:repo_root}"
+    description: Runtime anchor for the analyzed repository root.
+  repo_relative_path:
+    type: string
+    description: Path inside the analyzed repository, relative to repo root.
+    disallow_absolute: true
+  anchored_path:
+    type: string
+    description: Path outside or across roots, expressed with a named anchor such as ${repo_parent}.
+    requires_anchor: true
+  resolved_from:
+    type: string
+    description: Human- and machine-readable resolution expression; should use anchors rather than local absolute paths.
+  historical_absolute_path:
+    type: string
+    description: Absolute path retained only for historical provenance, command logs, or generated runtime records.
+    requires_context_tag: true
+
+forbidden_active_fields:
+  - root_path
+
+forbidden_active_patterns:
+  - /Users/
+  - /home/
+
+notes:
+  - Repository-specific anchors should be declared in the repository-local path-policy.yaml.
+  - Generated artifacts may include runtime absolute paths only when clearly marked as generated output.

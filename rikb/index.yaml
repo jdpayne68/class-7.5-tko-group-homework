@@ -1,0 +1,509 @@
+---
+entities:
+  - id: REPO-001
+    type: repository
+    name: class-7.5-tko-group-homework
+    path: entities/repository.yaml
+    status: active
+    relationships:
+      - target_id: COMP-001
+        relationship_type: contains
+      - target_id: COMP-002
+        relationship_type: contains
+      - target_id: COMP-003
+        relationship_type: contains
+      - target_id: COMP-004
+        relationship_type: contains
+      - target_id: COMP-005
+        relationship_type: contains
+  - id: COMP-001
+    type: component
+    name: Project README
+    path: entities/components.yaml
+    status: observed
+  - id: COMP-002
+    type: component
+    name: Terraform output declarations
+    path: entities/components.yaml
+    status: observed
+  - id: COMP-003
+    type: component
+    name: Terraform input declarations
+    path: entities/components.yaml
+    status: observed
+  - id: COMP-004
+    type: component
+    name: Subproject README
+    path: entities/components.yaml
+    status: observed
+  - id: COMP-005
+    type: component
+    name: Subproject README
+    path: entities/components.yaml
+    status: observed
+artifacts:
+  - path: README.md
+    artifact_type: README
+    retrieval:
+      default_retrieval: true
+  - path: entities/components.yaml
+    artifact_type: entities
+    retrieval:
+      default_retrieval: true
+  - path: entities/repository.yaml
+    artifact_type: entities
+    retrieval:
+      default_retrieval: true
+  - path: evidence/assumptions.yaml
+    artifact_type: evidence
+    retrieval:
+      default_retrieval: true
+  - path: evidence/claims.yaml
+    artifact_type: evidence
+    retrieval:
+      default_retrieval: true
+  - path: evidence/conflicts.yaml
+    artifact_type: evidence
+    retrieval:
+      default_retrieval: true
+  - path: evidence/lineage.yaml
+    artifact_type: evidence
+    retrieval:
+      default_retrieval: true
+  - path: evidence/observations.yaml
+    artifact_type: evidence
+    retrieval:
+      default_retrieval: true
+  - path: evidence/sources.yaml
+    artifact_type: evidence
+    retrieval:
+      default_retrieval: true
+  - path: evidence/unknowns.yaml
+    artifact_type: evidence
+    retrieval:
+      default_retrieval: true
+  - path: evidence/verifications.yaml
+    artifact_type: evidence
+    retrieval:
+      default_retrieval: true
+  - path: findings/evidence.yaml
+    artifact_type: findings
+    retrieval:
+      default_retrieval: true
+  - path: findings/findings.yaml
+    artifact_type: findings
+    retrieval:
+      default_retrieval: true
+  - path: findings/risks.yaml
+    artifact_type: findings
+    retrieval:
+      default_retrieval: true
+  - path: findings/strengths.yaml
+    artifact_type: findings
+    retrieval:
+      default_retrieval: true
+  - path: framework/README.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/installation.json
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/path-policy.yaml
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/README.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/ai_assisted_development_refactoring/README.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/ai_assisted_development_refactoring/add-or-edit-feature-safely.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/ai_assisted_development_refactoring/behavior-preserving-modernization.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/ai_assisted_development_refactoring/dry-refactor.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/ai_assisted_development_refactoring/finish-repository-safely.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/ai_assisted_development_refactoring/language-migration-refactor.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/ai_assisted_development_refactoring/repository-evolution.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/ai_assisted_development_refactoring/terraform-module-refactor.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/repository_auditing/code-quality-audit.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/repository_auditing/documentation-gap-analysis.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/repository_auditing/repository-health-dashboard.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/repository_auditing/repository-maturity-scorecard.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/repository_auditing/repository-structure-review.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/repository_auditing/technical-debt-assessment.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/rikb-quick-start.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/workflow_optimization/README.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/workflow_optimization/knowledge-aware-refactoring-workflow.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/workflow_optimization/language-migration-workflow.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/workflow_optimization/repository-evolution-planning-workflow.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/workflow_optimization/repository-maturity-assessment-workflow.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/workflow_optimization/repository-readiness-workflow.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/workflow_optimization/technical-debt-prioritization-workflow.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/workflow_optimization/terraform-module-modernization-workflow.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/prompts/workflow_optimization/workflow-opportunity-assessment.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/repo-analysis-framework.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/repository-systems-analysis-system-prompt.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/retrieval-policy.yaml
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/rikb-agent-orchestration.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/rikb-artifact-contracts.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/rikb-bootstrap-scaffold.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/rikb-codex-skills.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/rikb-health-workflow.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/rikb-init.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/rikb-integrity-model.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/rikb-layout.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/rikb-ontology.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/rikb-skill-interface.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/rikb-system-prompt.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/schemas/path-reference.schema.yaml
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/schemas/retrieval-policy.schema.yaml
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/README.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/adapters/rikb-brainstorm/README.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/adapters/rikb-brainstorm/SKILL.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/adapters/rikb-compare/README.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/adapters/rikb-compare/SKILL.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/adapters/rikb-health/README.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/adapters/rikb-health/SKILL.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/adapters/rikb-impact/README.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/adapters/rikb-impact/SKILL.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/adapters/rikb-init/README.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/adapters/rikb-init/SKILL.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/adapters/rikb-overview/README.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/adapters/rikb-overview/SKILL.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/adapters/rikb-plan/README.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/adapters/rikb-plan/SKILL.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/adapters/rikb-query/README.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/adapters/rikb-query/SKILL.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/adapters/rikb-refactor/README.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/adapters/rikb-refactor/SKILL.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/adapters/rikb-skills/README.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/adapters/rikb-skills/SKILL.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/adapters/rikb-update/README.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/adapters/rikb-update/SKILL.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/core-skills.yaml
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/extensions.yaml
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/extensions/repository-make-runbook/README.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/extensions/repository-make-runbook/SKILL.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/extensions/repository-make-runbook/references/rikb-workflow.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/extensions/terraform-style-discovery/README.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/extensions/terraform-style-discovery/SKILL.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/skills/extensions/terraform-style-discovery/references/rikb-workflow.md
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/tools/rikb_health_check.py
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/tools/rikb_install_codex_skills.py
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/tools/rikb_validate_paths.py
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: framework/tools/rikb_validate_retrieval_policy.py
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: graphs/relationships.yaml
+    artifact_type: graphs
+    retrieval:
+      default_retrieval: true
+  - path: index.yaml
+    artifact_type: index
+    retrieval:
+      default_retrieval: true
+  - path: inventory/directories.yaml
+    artifact_type: inventory
+    retrieval:
+      default_retrieval: true
+  - path: inventory/files.yaml
+    artifact_type: inventory
+    retrieval:
+      default_retrieval: true
+  - path: manifest.yaml
+    artifact_type: manifest
+    retrieval:
+      default_retrieval: true
+  - path: metrics/health.yaml
+    artifact_type: metrics
+    retrieval:
+      default_retrieval: true
+  - path: metrics/history.yaml
+    artifact_type: metrics
+    retrieval:
+      default_retrieval: true
+  - path: ontology/architecture.yaml
+    artifact_type: ontology
+    retrieval:
+      default_retrieval: true
+  - path: path-policy.yaml
+    artifact_type: path-policy
+    retrieval:
+      default_retrieval: true
+  - path: remediation/backlog.yaml
+    artifact_type: remediation
+    retrieval:
+      default_retrieval: true
+  - path: remediation/next-actions.yaml
+    artifact_type: remediation
+    retrieval:
+      default_retrieval: true
+  - path: reports/engineering-dashboard.md
+    artifact_type: reports
+    retrieval:
+      default_retrieval: true
+  - path: reports/executive-summary.md
+    artifact_type: reports
+    retrieval:
+      default_retrieval: true
+  - path: reports/repository-intelligence.md
+    artifact_type: reports
+    retrieval:
+      default_retrieval: true
+  - path: retrieval-policy.yaml
+    artifact_type: retrieval-policy
+    retrieval:
+      default_retrieval: true
+  - path: schemas/path-reference.schema.yaml
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: schemas/retrieval-policy.schema.yaml
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: snapshots/2026_12_13/bootstrap-20261213T185156865368Z/checkpoint.yaml
+    artifact_type: snapshot
+    retrieval:
+      default_retrieval: false
+  - path: tools/rikb_health_check.py
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: tools/rikb_validate_paths.py
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: tools/rikb_validate_retrieval_policy.py
+    artifact_type: framework
+    retrieval:
+      default_retrieval: false
+  - path: validation.yaml
+    artifact_type: validation
+    retrieval:
+      default_retrieval: true
+unresolved_references: []

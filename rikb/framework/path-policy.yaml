@@ -1,0 +1,52 @@
+schema: rikb-path-policy.v1
+status: canonical-template
+purpose: Keep repository-local RIKB paths portable when a repository is moved or instantiated on another machine.
+
+anchors:
+  repo_root:
+    value: "${runtime:repo_root}"
+    resolution: Resolve from the current repository checkout at runtime, not from a stored absolute path.
+  repo_parent:
+    value: "${repo_root}/.."
+
+rules:
+  active_repo_paths: Store repository-internal paths relative to repo root.
+  active_external_paths: Store external paths with named anchors declared in the repository-local path policy.
+  root_path_fields: Use repo_root_anchor instead of hardcoded root_path for active repository metadata.
+  historical_paths: Absolute paths may remain only when clearly part of historical provenance, old reports, or old command logs.
+  generated_runtime_paths: Generated runtime artifacts may contain resolved absolute paths when marked as generated output.
+  repository_specific_anchors: Define domain- or workflow-specific anchors only in the repository-local path policy.
+
+preferred_fields:
+  repository_root:
+    field: repo_root_anchor
+    value: "${runtime:repo_root}"
+  internal_path:
+    field: repo_relative_path
+    example: src/package/module.py
+  external_path:
+    field: anchored_path
+    example: ${repo_parent}/repository_outputs/<run-id>
+  resolution_note:
+    field: resolved_from
+    example: ${repo_root}/src/package/module.py
+
+validation:
+  command: python3 tools/rikb_validate_paths.py
+  active_path_globs:
+    - rikb/*.yaml
+    - rikb/*.json
+    - rikb/*.md
+    - rikb/**/*.yaml
+    - rikb/**/*.json
+    - rikb/**/*.md
+  disallow_active_local_absolute_paths: true
+  local_absolute_path_prefixes:
+    - /Users/
+    - /home/
+  allowed_historical_context:
+    - historical
+    - provenance
+    - old
+    - command log
+    - generated runtime

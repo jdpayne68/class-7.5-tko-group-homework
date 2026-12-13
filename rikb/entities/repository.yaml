@@ -1,0 +1,25 @@
+---
+id: REPO-001
+type: repository
+name: class-7.5-tko-group-homework
+purpose: The first-pass source inventory establishes infrastructure as code.
+repository_type:
+  - infrastructure as code
+languages_by_file_extension:
+  Terraform: 77
+  Shell: 29
+  Markdown: 7
+  HTML: 2
+source_commit: 83420d0915f21e726938c6cc0b14f5ddbb5a366e
+confidence: High for source presence
+evidence:
+  - EVID-001
+  - EVID-002
+  - EVID-003
+  - EVID-004
+  - EVID-005
+  - EVID-006
+unverified:
+  - Runtime configuration
+  - Deployed services
+  - Operational maturity

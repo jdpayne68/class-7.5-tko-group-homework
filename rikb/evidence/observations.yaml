@@ -1,0 +1,38 @@
+---
+observations:
+  - id: EVID-001
+    type: git_metadata
+    source_id: SRC-001
+    quote_or_summary: The source revision contains 204 regular tracked files.
+    observed_at: '2026-12-13T18:51:56Z'
+    confidence: High
+  - id: EVID-002
+    type: documentation
+    source_id: SRC-002
+    quote_or_summary: Project README is present at the cited revision.
+    observed_at: '2026-12-13T18:51:56Z'
+    confidence: High
+  - id: EVID-003
+    type: infrastructure
+    source_id: SRC-003
+    quote_or_summary: Terraform output declarations is present at the cited revision.
+    observed_at: '2026-12-13T18:51:56Z'
+    confidence: High
+  - id: EVID-004
+    type: infrastructure
+    source_id: SRC-004
+    quote_or_summary: Terraform input declarations is present at the cited revision.
+    observed_at: '2026-12-13T18:51:56Z'
+    confidence: High
+  - id: EVID-005
+    type: subproject_docs
+    source_id: SRC-005
+    quote_or_summary: Subproject README is present at the cited revision.
+    observed_at: '2026-12-13T18:51:56Z'
+    confidence: High
+  - id: EVID-006
+    type: subproject_docs
+    source_id: SRC-006
+    quote_or_summary: Subproject README is present at the cited revision.
+    observed_at: '2026-12-13T18:51:56Z'
+    confidence: High
