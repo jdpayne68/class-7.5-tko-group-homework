@@ -8,4 +8,6 @@ $rikb-refactor Consolidate the duplicate incident-formatting logic in the two no
 
 Give it the project and paths or symbols if you know them. For an implementation request, expect a scoped diff, checks on the callers’ behavior, and updates to affected RIKB records when needed. The handoff identifies the checks actually run and any behavior still needing verification. For a design review first, ask it to compare the two callers and propose the edit.
 
+A review needs readable source. Applying changes also needs write access, and behavioral verification uses the project’s own test tools and fixtures. If those are unavailable, the handoff explains which behavior was checked by inspection and which test still needs to run.
+
 [Skill instructions](SKILL.md)

@@ -8,4 +8,6 @@ $rikb-update The incident publisher moved to the outbox dispatcher. Verify that 
 
 The skill updates the record that owns each fact, then reconciles affected reports, index entries, and history. A meaningful change gets a new snapshot while earlier snapshots retain their original evidence. For a question such as “Who publishes incidents today?” use `$rikb-query`. Use your Golden upgrade command when you want to distribute a newer framework to the lab.
 
+Bring an existing RIKB and access to write its records. The automated validators use Python 3. With a read-only checkout the skill can outline the proposed corrections and their evidence. If validation cannot run, the handoff identifies the outstanding checks.
+
 [Skill instructions](SKILL.md)

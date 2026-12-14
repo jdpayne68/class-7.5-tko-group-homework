@@ -14,6 +14,8 @@ and health checks do not mutate knowledge. Requested knowledge updates preserve
 IDs, evidence and snapshots and synchronize owning artifacts, index and manifest.
 Read `rikb/framework/rikb-codex-skills.md` for tool commands and installation limits.
 The framework is methodology; project facts belong in `rikb/` outside `framework/`.
+Use $vault-sanitize before writing potentially sensitive evidence and $vault-review for human review.
+Always exclude rikb/vault from normal retrieval, indexing, snapshots, and generated reports.
 For Terraform style tasks, follow the extension registry linked from the core registry.
 Use local instructions and applicable approved guidance for routine work. Load the
 style-discovery skill only for explicit discovery or refresh.

@@ -29,7 +29,7 @@ The core registry links to [domain skill extensions](skills/extensions.yaml). Th
 
 Native Codex discovery is separate. On the authoring machine, `~/.agents/skills/terraform-style-discovery` can link to Golden's canonical package. Before replacing a standalone install, compare the complete package and move the original to a backup directory outside `~/.agents/skills/`. Verify the link and native skill listing. To restore, unlink the global entry after checking it still points to Golden, then move the backed-up directory back. Keep global links and machine-specific locations out of committed framework references.
 
-For personal Codex discovery, the compare, impact and query adapters can link directly to Golden's maintained adapter folders. They resolve the named target separately from the framework that supplies their instructions. Existing project installations keep their pinned versions until upgraded. The native runbook skill also works in repositories without a RIKB.
+For personal Codex discovery, link each core `rikb-*` folder from the personal skill directory to its maintained source under Golden’s `skills/adapters/`. This makes `$rikb-init` available even in a fresh project. Each skill selects the requested project independently, uses its pinned framework when available, and can follow its personal symlink back to Golden. Existing project installations keep their pinned versions until upgraded. The native runbook skill also works in repositories without a RIKB.
 
 ## Bootstrap and refresh integration
 
@@ -88,6 +88,10 @@ project knowledge, and snapshots remain untouched. An upgrade also migrates reco
 to their registered hyphenated paths. A locally edited legacy file stops preflight.
 Empty legacy directories are removed. Additional local files stay in place.
 Other removed upstream assets remain available for separate review.
+
+Projects track `rikb/` and its pinned framework alongside their source. The installer removes legacy standalone `rikb`, `/rikb`, `rikb/` and `/rikb/` entries, including their uppercase `RIKB` spellings, from the target project’s `.gitignore`. Preview reports this edit before applying it. Use the [initialization checks](rikb-init.md#git-tracking) to identify any other ignore rule affecting the generated knowledge.
+
+In a Git checkout, an install or upgrade adds `/.agents/rikb_upgrades/` to Git’s local `info/exclude` file. Git shares this file across linked worktrees. An installation below the checkout root uses a rule scoped to that subdirectory. A preview only reports a missing rule. Ordinary staging skips these backups, which you can still open, compare, and restore locally. Each new clone gets the rule when its installer runs.
 
 Backups made by older installers remain in `.agents/rikb-upgrades/`. New upgrades store replaced files and the previous installation record under
 `.agents/rikb_upgrades/<unique_id>/` using their project-relative paths. Each replacement

@@ -5,7 +5,7 @@ description: Discover or refresh a person's Terraform conventions from explicitl
 
 # Terraform Style Discovery and Codification
 
-When working with RIKB, first read the [RIKB workflow](references/rikb-workflow.md). Its scoped routing, output destinations, and approval procedure govern RIKB artifacts. Use the following discovery procedure to perform the analysis within the requested scope.
+When working with RIKB, first read the [RIKB workflow](references/rikb-workflow.md). Its scoped routing, output destinations, and approval procedure govern RIKB artifacts. Confirm the selected repositories or supplied Terraform excerpts are readable. If a checkout is inaccessible, request a representative module or work from the accessible files and label that scope. Source inspection works without provider initialization, cloud credentials, or a Terraform CLI. For a RIKB proposal, verify the destination framework and writable project location before registering artifacts. If the destination is unavailable, deliver the evidence and proposed conventions for review and identify the pending registration.
 
 
 ## Role Definition

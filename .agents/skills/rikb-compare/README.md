@@ -8,4 +8,6 @@ $rikb-compare Compare sign-in for Falcon Command in the original and serverless 
 
 You get a side-by-side comparison with a verdict per behavior, the relevant sources, and a focused check for anything unresolved. A configuration match and a successful runtime test are reported separately. For revisions in Git, the comparison can inspect both versions without switching your checkout.
 
+For comparisons by Git revision, the checkout must contain both revisions and the agent needs a way to read them. Two supplied source trees or snapshots also work. If one side is unavailable, findings identify which comparisons remain open.
+
 [Skill instructions](SKILL.md)

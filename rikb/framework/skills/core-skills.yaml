@@ -94,7 +94,7 @@ core_skills:
       - "Resolve target repository root."
       - "Create or repair local RIKB scaffold."
       - "Generate baseline inventory, entities, ontology artifacts, evidence, findings, reports, metrics, and snapshot."
-      - "Safely add rikb/ to .gitignore when needed."
+      - "Keep rikb/ and its pinned framework eligible for ordinary Git staging and verify the generated artifacts."
       - "Validate before completion."
 
   - id: SKILL-003
@@ -302,6 +302,48 @@ core_skills:
       - "Identify the changed contract and verify each direct and downstream dependency."
       - "Explain the effect on each consumer, including compatibility for existing data when applicable."
       - "Report unverified consumers and the checks needed before implementation."
+
+  - id: SKILL-012
+    canonical_name: vault-sanitize
+    source_skill: "skills/adapters/vault-sanitize/SKILL.md"
+    codex_skill: ".agents/skills/vault-sanitize/SKILL.md"
+    user_command: "/vault-sanitize"
+    aliases: []
+    purpose: "Draft a minimal shareable record for private evidence."
+    execution_mode: focused
+    accepts_modifiers: false
+    backing_artifacts:
+      - "rikb-artifact-contracts.md"
+    expected_behavior:
+      - "Draft a minimal shareable record for private evidence."
+
+  - id: SKILL-013
+    canonical_name: vault-review
+    source_skill: "skills/adapters/vault-review/SKILL.md"
+    codex_skill: ".agents/skills/vault-review/SKILL.md"
+    user_command: "/vault-review"
+    aliases: []
+    purpose: "Review exact disclosures with a human."
+    execution_mode: focused
+    accepts_modifiers: false
+    backing_artifacts:
+      - "rikb-artifact-contracts.md"
+    expected_behavior:
+      - "Review exact disclosures with a human."
+
+  - id: SKILL-014
+    canonical_name: rikb-upgrade
+    source_skill: "skills/adapters/rikb-upgrade/SKILL.md"
+    codex_skill: ".agents/skills/rikb-upgrade/SKILL.md"
+    user_command: "/rikb-upgrade"
+    aliases: []
+    purpose: "Upgrade a host from its installed standalone rikb-init package."
+    execution_mode: focused
+    accepts_modifiers: false
+    backing_artifacts:
+      - "rikb-artifact-contracts.md"
+    expected_behavior:
+      - "Upgrade a host from its installed standalone rikb-init package."
 
 composition_examples:
   - invocation: "/query/trace-flow"

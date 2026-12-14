@@ -77,7 +77,7 @@ def context_allows_absolute(text: str, index: int, allowed_terms: list[str]) -> 
 def iter_target_files(rikb_dir: Path, globs: list[str]) -> list[Path]:
     files: list[Path] = []
     for path in rikb_dir.rglob("*"):
-        if not path.is_file() or path.name == ".DS_Store":
+        if (rikb_dir / "vault") in path.parents or not path.is_file() or path.name == ".DS_Store":
             continue
         rel = path.relative_to(rikb_dir).as_posix()
         if any(fnmatch.fnmatch(rel, pattern) for pattern in globs):

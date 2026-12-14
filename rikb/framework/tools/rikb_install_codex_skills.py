@@ -12,6 +12,7 @@ import json
 import os
 import errno
 import re
+import subprocess
 import sys
 import uuid
 from pathlib import Path
@@ -33,6 +34,8 @@ and health checks do not mutate knowledge. Requested knowledge updates preserve
 IDs, evidence and snapshots and synchronize owning artifacts, index and manifest.
 Read `rikb/framework/rikb-codex-skills.md` for tool commands and installation limits.
 The framework is methodology; project facts belong in `rikb/` outside `framework/`.
+Use $vault-sanitize before writing potentially sensitive evidence and $vault-review for human review.
+Always exclude rikb/vault from normal retrieval, indexing, snapshots, and generated reports.
 For Terraform style tasks, follow the extension registry linked from the core registry.
 Use local instructions and applicable approved guidance for routine work. Load the
 style-discovery skill only for explicit discovery or refresh.
@@ -86,7 +89,7 @@ def plan(source: Path, target: Path, upgrade: bool = False) -> tuple[dict[Path, 
         if not path.is_file() or path.name == '.DS_Store':
             continue
         folder, *resource = path.relative_to(adapters).parts
-        if not resource or not re.fullmatch(r'rikb-[a-z0-9]+(?:-[a-z0-9]+)*', folder):
+        if not resource or not (folder in {'vault-review', 'vault-sanitize'} or re.fullmatch(r'rikb-[a-z0-9]+(?:-[a-z0-9]+)*', folder)):
             raise ValueError(f'Unexpected skill asset: {path.relative_to(source)}')
         data = path.read_bytes()
         files[Path('rikb/framework') / path.relative_to(source)] = data
@@ -99,6 +102,12 @@ def plan(source: Path, target: Path, upgrade: bool = False) -> tuple[dict[Path, 
         for path in sorted((source / folder).glob('*')):
             if path.is_file() and path.suffix in {'.py', '.yaml'} and path.name != Path(__file__).name:
                 files[Path('rikb') / path.relative_to(source)] = path.read_bytes()
+    # Ignore only private cases, including in a fresh clone.
+    ignore_file = Path('rikb/.gitignore')
+    if not (target / ignore_file).exists() or (target / ignore_file).read_bytes() == b'/vault/\n':
+        files[ignore_file] = b'/vault/\n'
+    elif b'/vault/' not in (target / ignore_file).read_bytes().splitlines():
+        raise ValueError('Add /vault/ to the existing rikb/.gitignore before upgrading')
     for name in ('retrieval-policy.yaml', 'path-policy.yaml'):
         # Existing local policies are repository-owned, not installer-owned.
         if not (target / 'rikb' / name).exists():
@@ -132,6 +141,65 @@ def plan(source: Path, target: Path, upgrade: bool = False) -> tuple[dict[Path, 
                     owned == hashlib.sha256(destination.read_bytes()).hexdigest())):
                 raise ValueError(f'Existing file differs; preserve and merge manually: {relative}')
     return files, retired
+
+
+def legacy_rikb_ignore(target: Path) -> tuple[bytes, bytes] | None:
+    """Plan removal of the old project-wide rule while keeping host rules byte-for-byte."""
+    path = target / '.gitignore'
+    if path.is_symlink() or not path.is_file():
+        return None
+    original = path.read_bytes()
+    legacy = {b'rikb', b'/rikb', b'rikb/', b'/rikb/', b'RIKB', b'/RIKB', b'RIKB/', b'/RIKB/'}
+    updated = b''.join(line for line in original.splitlines(keepends=True)
+                       if line.rstrip(b' \r\n') not in legacy)
+    return (original, updated) if updated != original else None
+
+
+def ensure_rollback_exclude(target: Path, *, apply: bool) -> bool:
+    """Return whether the local Git rule needs adding (or was added on apply)."""
+    target = target.resolve()
+    root = next((p for p in (target, *target.parents) if (p / '.git').exists()), None)
+    if root is None:
+        return False  # Plain directories can host a RIKB before Git initialization.
+
+    # Git resolves the shared info directory for linked worktrees and submodules.
+    env = os.environ.copy()
+    for name in ('GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR'):
+        env.pop(name, None)
+    result = subprocess.run(['git', '-C', str(root), 'rev-parse', '--git-path', 'info/exclude'],
+                            capture_output=True, env=env)
+    if result.returncode:
+        raise ValueError(f'Cannot locate Git excludes for {root}: {os.fsdecode(result.stderr).strip()}')
+    exclude = root / os.fsdecode(result.stdout.rstrip(b'\r\n'))
+    if exclude.is_symlink() or exclude.parent.is_symlink():
+        raise ValueError(f'Refusing symlinked Git exclude destination: {exclude}')
+
+    relative = (target / '.agents/rikb_upgrades').relative_to(root).as_posix()
+    if '\n' in relative or '\r' in relative:
+        raise ValueError('A Git exclude rule cannot represent a directory containing a newline')
+    rule = os.fsencode('/' + re.sub(r'([\\*?\[\]])', r'\\\1', relative) + '/')
+    existing = exclude.read_bytes() if exclude.exists() else b''
+    if rule in existing.splitlines():
+        return False
+    if not apply:
+        return True
+
+    exclude.parent.mkdir(parents=True, exist_ok=True)
+    lock = exclude.with_name('exclude.lock')
+    # Serialize installers without replacing the user's exclude file or its permissions.
+    lock.touch(exist_ok=False)
+    try:
+        with exclude.open('a+b') as stream:
+            stream.seek(0)
+            contents = stream.read()
+            if rule in contents.splitlines():
+                return False
+            newline = b'\r\n' if b'\r\n' in contents else b'\n'
+            separator = b'' if not contents or contents.endswith(b'\n') else newline
+            stream.write(separator + rule + newline)
+    finally:
+        lock.unlink()
+    return True
 
 
 def log(level: str, message: str) -> None:
@@ -175,11 +243,23 @@ def main(argv=None) -> int:
         if stale:
             missing = [p for p in missing if p != record] + stale + [record]
         before = {p: (target / p).read_bytes() if (target / p).exists() else None for p in missing}
+        ignore_edit = legacy_rikb_ignore(target)
+        if ignore_edit is not None:
+            relative = Path('.gitignore')
+            before[relative], files[relative] = ignore_edit
+            missing.insert(0, relative)  # Host-owned; never include it in the framework inventory.
+            log('INFO', 'Remove legacy RIKB rule from project .gitignore.' if args.apply else
+                'Would remove legacy RIKB rule from project .gitignore.')
         backup = None
         if args.apply and args.upgrade and missing:
             backup = target / '.agents/rikb_upgrades' / uuid.uuid4().hex
             if any(p.is_symlink() for p in [backup.parent, backup.parent.parent]):
                 raise ValueError('Refusing symlinked upgrade backup directory')
+        rule_changed = ensure_rollback_exclude(target, apply=args.apply)
+        if rule_changed:
+            log('OK' if args.apply else 'INFO', 'Added local Git exclusion for RIKB rollback backups.'
+                if args.apply else 'Would add local Git exclusion for RIKB rollback backups.')
+        if backup is not None:
             for relative in missing:
                 if before[relative] is not None:
                     saved = backup / relative
@@ -213,6 +293,8 @@ def main(argv=None) -> int:
                     try:
                         with temporary.open('xb') as stream:
                             stream.write(files[relative])
+                        if relative == Path('.gitignore'):
+                            temporary.chmod(destination.stat().st_mode & 0o777)
                         temporary.replace(destination)
                     finally:
                         temporary.unlink(missing_ok=True)
@@ -223,14 +305,19 @@ def main(argv=None) -> int:
                 if args.verbose:
                     action = 'Retired' if relative in retired else ('Updated' if before[relative] is not None else 'Created')
                     log('OK', f'{action} {relative.as_posix()}')
-            log('OK', f'Installed {len(created)} files.' if created else 'Installation is already up to date; no files changed.')
+            if created:
+                log('OK', f'Installed {len(created)} files.')
+            elif rule_changed:
+                log('OK', 'Framework files are already up to date.')
+            else:
+                log('OK', 'Installation is already up to date; no files changed.')
         else:
             if args.verbose:
                 for relative in missing:
                     action = 'retire' if relative in retired else ('update' if before[relative] is not None else 'create')
                     log('INFO', f'Would {action} {relative.as_posix()}')
             log('OK', f'Preview complete: {len(missing)} files to install; no files changed.')
-            if missing:
+            if missing or rule_changed:
                 log('INFO', 'Use --apply to install.')
         if Path('AGENTS.md') not in files:
             log('INFO', 'Existing AGENTS.md preserved; merge .agents/rikb.md guidance as needed after installation.')

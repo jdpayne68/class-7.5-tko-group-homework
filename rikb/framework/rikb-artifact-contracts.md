@@ -564,3 +564,7 @@ unknown
 ```
 
 When an item becomes stale, record why. Prefer classification before deletion: stale is not useless, historical is not invalid, and superseded is not permission to delete provenance.
+
+## Private case handling
+
+Exclude `rikb/vault/` from scans, retrieval, snapshots, indexes and report generation. Route suspected sensitive material to `$vault-sanitize` before writing any public artifact. Only `$vault-review` releases a human-approved excerpt and destination. Published opaque case IDs remain valid when private evidence is unavailable in a clone.

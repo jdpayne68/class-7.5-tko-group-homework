@@ -1,5 +1,37 @@
 # Repository Intelligence Knowledge Base (RIKB) Prompt Set
 
+## Install the standalone Codex skill
+
+Copy the packaged `rikb-init` folder, including its assets, into `~/.codex/skills/`. Open the target project in a fresh Codex session and enter `$rikb-init`. The package includes the Golden framework and installer. Existing projects use their pinned framework. Install Python 3.9 or later and Git for installation and tracking checks.
+
+### Upgrade a shared project
+
+Install the latest shared `rikb-init` package in `~/.codex/skills/`. From the root of an already initialized project, preview the framework and skill changes, then apply them.
+
+```sh
+python3 ~/.codex/skills/rikb-init/assets/golden_rikb/rikb "$PWD" --upgrade --dry-run
+python3 ~/.codex/skills/rikb-init/assets/golden_rikb/rikb "$PWD" --upgrade
+```
+
+If you maintain the Golden source checkout, you can run its installer directly. From the project root, with `GOLDEN` set to the Golden source directory, run:
+
+```sh
+python3 "$GOLDEN/rikb" "$PWD" --upgrade --dry-run
+python3 "$GOLDEN/rikb" "$PWD" --upgrade
+```
+
+One teammate can review and commit the upgrade. Once it is merged, everyone else gets the updated project framework on their next pull. To refresh findings and reports after project changes, run `$rikb-update` in Codex.
+
+### Build a shareable copy
+
+From this Golden source directory, build the skill in a new folder outside the checkout. The destination parent must already exist.
+
+```sh
+python3 packaging/build-rikb-init.py ~/Downloads/rikb-init
+```
+
+Share the resulting folder. Rebuild it when you want to distribute changes to the framework or adapters.
+
 ## Codex integration
 
 See [Codex skills integration](rikb-codex-skills.md) for portable installation and tool contracts. Edit the [adapter sources](skills/adapters). The [skill registry](skills/core-skills.yaml) records each hyphenated source path, its installed Codex path, and its aliases. Install them at the consuming project's `.agents/skills/`, not only under `rikb/`. `$rikb-health`, `$rikb-update`, and `$rikb-query` are explicit Codex invocations; natural requests work through skill descriptions. RIKB slash examples below are agent-interpreted text conventions, not native slash command registration.
@@ -16,7 +48,7 @@ The [skill extension registry](skills/extensions.yaml) routes Terraform style wo
 Use this distinction consistently:
 
 - `golden_rikb`: the reusable canonical specification, ontology, prompt modules, artifact contracts, and orchestration guidance.
-- `rikb/`: the generated repository-local knowledge base created inside each analyzed repository.
+- `rikb/`: the version-controlled project knowledge base. Commit its artifacts, snapshots and pinned framework alongside the source so they are available on a fresh clone.
 
 Do not create `golden_rikb` inside target repositories. Do not treat a local `rikb/` directory as the source specification for other repositories.
 
@@ -153,3 +185,9 @@ The ontology is the reasoning model.
 `golden_rikb` is the canonical reusable specification.
 
 `rikb/` is the persistent repository-local intelligence store produced from that specification.
+
+## Private-case review and team upgrades
+
+Use `$rikb-upgrade` from an initialized host with the current standalone rikb-init package installed. Use `$vault-sanitize` before generating potentially sensitive reports and `$vault-review` for human disclosure decisions. From a host, run `python3 rikb/tools/rikb_vault.py baseline` to inspect indexed evidence and reports, or `staged` in an existing pre-commit hook. In CI, run the baseline command after checkout. Local vault contents are ignored and should never be published.
+
+Maintainers can point their personal `skills/rikb-init` entry directly at Golden’s `skills/adapters/rikb-init/`. In an initialized host, `$rikb-upgrade` uses the live Golden launcher through that link. Packaged installations continue to use the bundled launcher.

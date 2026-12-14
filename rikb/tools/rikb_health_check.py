@@ -66,6 +66,7 @@ def run_tool(args: list[str]) -> subprocess.CompletedProcess[str]:
 
 def check_yaml_tools(rikb_dir: Path, result: HealthResult) -> None:
     yaml_files = sorted([*rikb_dir.rglob("*.yaml"), *rikb_dir.rglob("*.yml")])
+    yaml_files = [path for path in yaml_files if rikb_dir / "vault" not in path.parents]
     yq = shutil.which("yq")
     yamllint = shutil.which("yamllint")
 
@@ -77,8 +78,8 @@ def check_yaml_tools(rikb_dir: Path, result: HealthResult) -> None:
     else:
         result.add_warning("yq unavailable; skipped yq YAML parse validation")
 
-    if yamllint:
-        completed = run_tool([yamllint, str(rikb_dir)])
+    if yamllint and yaml_files:
+        completed = run_tool([yamllint, *map(str, yaml_files)])
         if completed.returncode != 0:
             # yamllint reports style warnings as nonzero. Keep them visible but
             # avoid treating formatting noise as semantic RIKB failure.
@@ -142,7 +143,7 @@ def check_orphaned_rikb_files(rikb_dir: Path, result: HealthResult) -> None:
     actual = {
         path.relative_to(rikb_dir).as_posix()
         for path in rikb_dir.rglob("*")
-        if path.is_file() and path.name != ".DS_Store" and path.suffix.lower() in {".yaml", ".yml", ".json", ".md"}
+        if rikb_dir / "vault" not in path.parents and path.is_file() and path.name != ".DS_Store" and path.suffix.lower() in {".yaml", ".yml", ".json", ".md"}
     }
     normalized_indexed = {item.removeprefix("../") for item in indexed if not Path(item).is_absolute()}
     orphaned = sorted(item for item in actual if item not in normalized_indexed)

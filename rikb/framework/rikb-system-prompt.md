@@ -524,3 +524,7 @@ but also:
 - how all repository concepts relate to one another
 
 Future executions should enrich the RIKB, not regenerate isolated reports.
+
+## Private case handling
+
+Exclude `rikb/vault/` from scans, retrieval, snapshots, indexes and report generation. Route suspected sensitive material to `$vault-sanitize` before writing any public artifact. Only `$vault-review` releases a human-approved excerpt and destination. Published opaque case IDs remain valid when private evidence is unavailable in a clone.

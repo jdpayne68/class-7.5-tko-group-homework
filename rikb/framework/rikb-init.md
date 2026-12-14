@@ -255,7 +255,7 @@ Do not write centralized reports outside the target repository.
 Allowed write targets:
 
 - `TARGET_REPOSITORY_ROOT/rikb/`
-- `TARGET_REPOSITORY_ROOT/.gitignore`, only to add `rikb/` safely when needed
+- `TARGET_REPOSITORY_ROOT/.gitignore`, only to remove an old rule excluding the project RIKB
 
 Do not modify source code, Terraform, application files, scripts, tests, documentation, assets, or configuration unless the user explicitly asks for implementation changes.
 
@@ -539,7 +539,7 @@ Each phase must answer three questions before writing artifacts:
 16. Generate graph artifacts where useful.
 17. Render Markdown reports from structured knowledge.
 18. Create or update a snapshot for this execution.
-19. Update `.gitignore` safely if `rikb/` is not ignored.
+19. Verify that Git can include the project RIKB and its pinned framework.
 20. Validate the RIKB, including path portability checks.
 21. Report completion.
 
@@ -591,22 +591,20 @@ Use validation phase to protect the integrity of the local RIKB.
 - Record validation limitations.
 - Fix issues when they are caused by this execution.
 
-## `.gitignore` Rule
+## Git tracking
 
-Ensure the target repository ignores its local RIKB.
+Version the project’s `rikb/` directory alongside its source. Include the pinned framework, installation record, project knowledge and snapshots so a fresh clone can run the local skills and reproduce prior findings. The local rollback directory `.agents/rikb_upgrades/` has its own Git exclusion.
 
-If `.gitignore` exists:
+During initialization or upgrade, remove standalone legacy entries such as `/rikb/`, `rikb/` and the older `RIKB/` spelling from the target’s existing `.gitignore`. Preserve unrelated rules and comments. A project without a `.gitignore` needs no new file for RIKB.
 
-- Add `rikb/` only if no equivalent entry exists.
-- Place it in the most appropriate section.
-- Preserve comments, formatting, and existing order style.
-- Do not duplicate entries.
+In a Git checkout, run these commands from the target project directory after generating the baseline:
 
-If `.gitignore` does not exist:
+```sh
+git check-ignore --no-index -- rikb/manifest.yaml rikb/index.yaml rikb/framework/installation.json
+git ls-files --others --ignored --exclude-standard -- rikb/
+```
 
-- Create it only if doing so is acceptable for the repository.
-- Add a minimal entry for `rikb/`.
-- Do not add unrelated ignore rules.
+The first command exits 1 with no output when all three paths are eligible. Inspect paths from the second command for any missing project artifacts, including reports, evidence and snapshots. If an artifact is still hidden, use `git check-ignore -v --no-index -- <path>` to identify the rule and narrow it to its intended scope. Keep source secrets, local backups and transient files out of the knowledge artifacts. Staging, committing and pushing follow the caller’s Git instructions.
 
 ## Snapshot Rule
 
@@ -643,7 +641,7 @@ Before reporting completion, validate that:
 - remediations link to findings, risks, or opportunities.
 - Markdown reports agree with YAML and JSON artifacts.
 - assumptions and unknowns are recorded.
-- `.gitignore` contains a single appropriate `rikb/` entry.
+- Git can include the RIKB artifacts, framework and snapshots with ordinary staging.
 - no sensitive values were copied into artifacts.
 
 If validation fails, fix the issue before marking the execution complete.
@@ -689,7 +687,7 @@ Validation:
 - Evidence traceability:
 - Markdown and structured data alignment:
 - Secret handling:
-- .gitignore:
+- Git tracking:
 
 Warnings Or Unknowns:
 - ...
@@ -709,7 +707,7 @@ The task is complete only when:
 - the repository has an initial evidence-backed intelligence model
 - human-readable reports and machine-readable artifacts are synchronized
 - findings, risks, remediations, and next actions are traceable
-- `.gitignore` safely ignores `rikb/`
+- the project RIKB is eligible for version control in Git checkouts
 - validation has been performed
 - validation failures have been fixed or explicitly recorded
 
